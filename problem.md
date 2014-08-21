@@ -64,5 +64,7 @@ https://github.com/NLua/NLua/commit/a679211b0965b565d6b07f1823141fc3dcdf4280#dif
 5、一个是DLL没有找到的问题(DllNotFoundException: ulua)，目前得到的结论是，真机没有打包libulua.so进包导致，或者模拟器也有些设置不对。打包的时候把libulua.so打包进libs\armeabi-v7a 
 ***
 6、ios平台真机发布注意设置, 不然会提示找不到c#对象的属性
+```
 ApiCompatibility Level: .NET 2.0 Subset
 Stripping Level: Disabled
+```
