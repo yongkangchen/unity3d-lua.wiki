@@ -27,4 +27,21 @@ function SetTimeout(func, sec)
 end
 ```
 ***
+3、How to dynamically create generic C# object? (如何创建泛型对象 luainterface 版)
+```
+    local BetterListType = Type.GetType("BetterList`1")
+    local Vector3Type = Type.GetType("UnityEngine.Vector3, UnityEngine")
+
+    local Array = using "System.Array"
+    local TypeArray = Array.CreateInstance(Type.GetType("System.Type"), 1)
+    TypeArray:SetValue(Vector3Type, 0)
+
+    local makeObj = BetterListType.MakeGenericType(BetterListType, TypeArray)
+
+    local Activator = using "System.Activator"
+    local o = Activator.CreateInstance(makeObj)
+
+    print("BetterList: %s", o)
+```
+***
 unity3d预设打包、预设更新、动态界面（待补充）
